@@ -1,3 +1,0 @@
-#!/usr/bin/dh-exec
-
-src/rknn3-toolkit-lite/examples/* /usr/share/python3-rknn3lite

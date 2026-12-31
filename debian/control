@@ -8,7 +8,6 @@ Build-Depends: debhelper (>=13~),
                devscripts,
                lintian,
                dh-exec,
-               python-wheel-common,
                patchelf:native,
                libc6:arm64 [!arm64],
                libgcc-s1:arm64 [!arm64],
@@ -16,7 +15,7 @@ Build-Depends: debhelper (>=13~),
 
 Package: rknpu3-rk3572
 Provides: rknpu3
-Architecture: arm64
+Architecture: any
 Section: misc
 Priority: optional
 Depends: ${misc:Depends},
@@ -24,32 +23,3 @@ Depends: ${misc:Depends},
 Description: Rockchip RKNN3 runtime for RK3572
  This package provides the ARM64 runtime libraries, C/C++ headers and
  RKNN3 server for the integrated NPU on Rockchip RK3572.
-
-Package: python3-rknn3lite
-Architecture: arm64
-Section: python
-Priority: optional
-Build-Profiles: <pkg.rknn3.lite>
-Depends: rknpu3-rk3572 (= ${binary:Version}),
-         python3 (>= 3.13~),
-         python3 (<< 3.14),
-         python3-jinja2,
-         python3-numpy,
-         python3-transformers,
-         ${misc:Depends},
-         ${shlibs:Depends}
-Description: Rockchip RKNN3 Toolkit Lite Python bindings for RK3572
- This package provides the rknn3lite Python API for running inference
- on the integrated NPU of Rockchip RK3572.
-
-Package: python3-rknn3lite-example
-Architecture: all
-Section: python
-Priority: optional
-Build-Profiles: <pkg.rknn3.lite>
-Depends: python3-rknn3lite (>= ${source:Version}),
-         python3-opencv,
-         ${misc:Depends}
-Description: Rockchip RKNN3 Toolkit Lite Python examples
- This package provides upstream example scripts and sample data.
- Models and weights must be supplied separately.

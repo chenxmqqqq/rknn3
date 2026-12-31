@@ -1,26 +1,21 @@
-# Use the SDK's Trixie wheel, independent of the Debian package version.
-RKNN3LITE := src/rknn3-toolkit-lite/packages/rknn3_toolkit_lite-*-cp313-cp313
-RKNN3LITE_WHEEL := $(wildcard $(RKNN3LITE)-manylinux*_aarch64.whl $(RKNN3LITE)-linux_aarch64.whl)
-
-ifneq ($(RKNN3LITE_WHEEL),)
-CUSTOM_DEBUILD_ARG ?= -aarm64 -Pcross,pkg.rknn3.lite
-else
 CUSTOM_DEBUILD_ARG ?= -aarm64 -Pcross
-endif
 
-ifneq ($(filter pkg.rknn3.lite,$(DEB_BUILD_PROFILES)),)
-main_build: rknn3lite
-endif
+VERSION ?= $(shell x=$$(dpkg-parsechangelog -S Version); echo $${x%-*})
+
+# RKNN3 Toolkit Lite does not yet ship a CPython 3.13 wheel for Trixie.
+# main_build: rknn3lite
 
 .PHONY: rknn3lite
-rknn3lite: $(RKNN3LITE_WHEEL)
-	test $(words $^) -eq 1
+rknn3lite: src/rknn3-toolkit-lite/packages/rknn3_toolkit_lite-$(VERSION)-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
 	wheel unpack -d "$@" "$<"
-	test -f $@/rknn3_toolkit_lite-*/rknn3lite/api/rknn3_runtime.cpython-313-aarch64-linux-gnu.so
-	rm -f $@/rknn3_toolkit_lite-*/*.dist-info/RECORD
+
+RKNN3_NATIVE := obj-aarch64-linux-gnu/librknn3_api_native.so
+post_build: src/rknn3-runtime/rknn3-api/Linux/aarch64/librknn3_api_native.so
+	install -Dm644 "$<" "$(RKNN3_NATIVE)"
+	patchelf --remove-rpath "$(RKNN3_NATIVE)"
 
 clean: clean-rknn3
 
 .PHONY: clean-rknn3
 clean-rknn3:
-	rm -rf rknn3lite obj-aarch64-linux-gnu debian/python3-rknn3lite*/ debian/rknpu3-*/
+	rm -rf rknn3lite obj-aarch64-linux-gnu debian/rknpu3-*/
