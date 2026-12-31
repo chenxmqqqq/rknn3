@@ -1,4 +1,4 @@
-Source: rknn2
+Source: rknn3
 Maintainer: "Radxa Computer Co., Ltd" <dev@radxa.com>
 Section: misc
 Priority: optional
@@ -9,57 +9,47 @@ Build-Depends: debhelper (>=13~),
                lintian,
                dh-exec,
                python-wheel-common,
-               python3-pkg-resources,
-               python3-distutils,
-               python3-setuptools,
                patchelf:native,
                libc6:arm64 [!arm64],
                libgcc-s1:arm64 [!arm64],
                libstdc++6:arm64 [!arm64]
 
-Package: rknpu2-rk3588
-Provides: rknpu2
-Architecture: any
+Package: rknpu3-rk3572
+Provides: rknpu3
+Architecture: arm64
 Section: misc
 Priority: optional
 Depends: ${misc:Depends},
          ${shlibs:Depends}
-Description: Rockchip RKNPU2 for RK3588
- This package provides Rockchip RKNPU2 for RK3588.
+Description: Rockchip RKNN3 runtime for RK3572
+ This package provides the ARM64 runtime libraries, C/C++ headers and
+ RKNN3 server for the integrated NPU on Rockchip RK3572.
 
-Package: rknpu2-rk356x
-Provides: rknpu2
-Architecture: any
-Section: misc
-Priority: optional
-Depends: ${misc:Depends},
-         ${shlibs:Depends}
-Description: Rockchip RKNPU2 for RK356X
- This package provides Rockchip RKNPU2 for RK356X.
-
-Package: python3-rknnlite2
-Provides: python3-rknnlite
-Architecture: any
+Package: python3-rknn3lite
+Architecture: arm64
 Section: python
 Priority: optional
-Depends: rknpu2,
-         python3,
-         python3-ruamel.yaml,
-         python3-psutil,
+Build-Profiles: <pkg.rknn3.lite>
+Depends: rknpu3-rk3572 (= ${binary:Version}),
+         python3 (>= 3.13~),
+         python3 (<< 3.14),
+         python3-jinja2,
          python3-numpy,
+         python3-transformers,
          ${misc:Depends},
          ${shlibs:Depends}
-Description: Rockchip RKNN-Toolkit-Lite2
- This package provides Rockchip RKNN-Toolkit-Lite2.
+Description: Rockchip RKNN3 Toolkit Lite Python bindings for RK3572
+ This package provides the rknn3lite Python API for running inference
+ on the integrated NPU of Rockchip RK3572.
 
-Package: python3-rknnlite2-example
-Provides: python3-rknnlite-example
+Package: python3-rknn3lite-example
 Architecture: all
 Section: python
 Priority: optional
-Depends: python3-rknnlite2 (= ${binary:Version}),
+Build-Profiles: <pkg.rknn3.lite>
+Depends: python3-rknn3lite (>= ${source:Version}),
          python3-opencv,
-         ${misc:Depends},
-         ${shlibs:Depends}
-Description: Rockchip RKNN-Toolkit-Lite2 Example
- This package provides example for Rockchip RKNN-Toolkit-Lite2.
+         ${misc:Depends}
+Description: Rockchip RKNN3 Toolkit Lite Python examples
+ This package provides upstream example scripts and sample data.
+ Models and weights must be supplied separately.

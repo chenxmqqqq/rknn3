@@ -1,0 +1,4 @@
+#!/usr/bin/dh-exec
+
+rknn3lite/rknn3_toolkit_lite-*/rknn3lite/ /usr/lib/python3/dist-packages/
+rknn3lite/rknn3_toolkit_lite-*/*.dist-info/ /usr/lib/python3/dist-packages/
