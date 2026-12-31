@@ -1,5 +1,11 @@
-export DEB_VERSION_UPSTREAM
+execute_after_dh_install-arch:
+	patchelf --remove-rpath debian/rknpu3-rk3572/usr/lib/$(DEB_HOST_MULTIARCH)/librknn3_api_native.so
 
-override_dh_installsystemd:
-	dh_installsystemd -prknpu2-rk356x --name=rknpu2
-	dh_installsystemd -prknpu2-rk3588 --name=rknpu2
+execute_after_dh_installdocs:
+	set -e; for pkg in $$(dh_listpackages); do \
+		{ cat debian/copyright; sed 's/^$$/./;s/^/ /' src/LICENSE; } \
+			> debian/$$pkg/usr/share/doc/$$pkg/copyright; \
+	done
+
+override_dh_installsystemd-arch:
+	dh_installsystemd -prknpu3-rk3572 --name=rknpu3
